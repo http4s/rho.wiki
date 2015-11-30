@@ -101,3 +101,9 @@ Status codes are not necessarily required: rho will accept anything with an `Ent
       }
 /// end_src_inlined
 ```
+
+## Status Codes
+Rho stores as much metadata as it can, including status codes and the response types that accompany them which is very useful for middleware that can take advantage of that information (such as Swagger generation). In order to capture that data use the status code helpers:
+```scala
+/// src_inlined StatusCodes core/src/test/scala/org/http4s/rhotest/ApiExamples.scala
+/// end_src_inlined
