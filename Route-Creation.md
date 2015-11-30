@@ -28,9 +28,13 @@ Path rules are concerned with defining the path portion of the route. Portions o
 /// src_inlined PathCapture core/src/test/scala/ApiExamples.scala
       new RhoService {
         // Use combinators to parse and capture path parameters
-        GET / "helloworldnumber" / pathVar[Int] / "foo" |>> { i: Int => Ok("Received $i") }
+        GET / "helloworldnumber" / pathVar[Int] / "foo" |>> { i: Int =>
+          Ok("Received $i")
+        }
         // the symbol 'world just says 'capture a String' with variable name "world"
-        GET / "helloworldstring" / 'world / "foo" |>> { i: String => Ok("Received $i") }
+        GET / "helloworldstring" / 'world / "foo" |>> { i: String =>
+          Ok("Received $i")
+        }
       }
 /// end_src_inlined
 ```
@@ -39,7 +43,9 @@ The entire rest of the path can be captured using the `*` rule:
 /// src_inlined CaptureTail core/src/test/scala/ApiExamples.scala
       new RhoService {
         // You can capture the entire rest of the tail using *
-        GET / "hello" / * |>> { r: List[String] => Ok(s"Got the rest: ${r.mkString}") }
+        GET / "hello" / * |>> { r: List[String] =>
+          Ok(s"Got the rest: ${r.mkString}")
+        }
       }
 /// end_src_inlined
 ```
@@ -50,7 +56,9 @@ Query rules are captured in essentially the same manner as path rules:
 /// src_inlined QueryCapture core/src/test/scala/ApiExamples.scala
       new RhoService {
         // Query parameters can be captured in a similar manner as path fragments
-        GET / "hello" +? param[Int]("fav") |>> { i: Int => Ok(s"Query 'fav' had Int value $i") } 
+        GET / "hello" +? param[Int]("fav") |>> { i: Int =>
+          Ok(s"Query 'fav' had Int value $i")
+        }
       }
 /// end_src_inlined
 ```
@@ -59,7 +67,7 @@ Of course you can use query capture rules with path capture rules:
 /// src_inlined MultiCapture core/src/test/scala/ApiExamples.scala
       new RhoService {
         // A Path can be made all at once
-        POST / "hello" / pathVar[Int] +? param[Int]("fav") |>> { (i1: Int, i2: Int) =>
+        POST / pathVar[Int] +? param[Int]("fav") |>> { (i1: Int, i2: Int) =>
           Ok(s"Sum of the number is ${i1 + i2}")
         }
       }
@@ -83,19 +91,22 @@ Status codes are not necessarily required: rho will accept anything with an `Ent
 ```scala
 /// src_inlined ResultTypes core/src/test/scala/ApiExamples.scala
       new RhoService {
-        // Status codes are not mandatory: anything with an `EntityEncoder` will work.
+        private val counter = new AtomicInteger(0)
+        private def getCount(): String = counter.incrementAndGet().toString
+        // Don't want status codes? Anything with an `EntityEncoder` will work.
         GET / "nostatus" |>> { () => "No status!" }
-        GET / "taskNoStatus" |>> { () => Task("A Future status!") }
+        GET / "taskNoStatus" |>> { () => Task(getCount())
+        }
 
         /* Results need not be functions: they can be anything that has
            an `EntityEncoder` instance in scope */
         GET / "nostatus2" |>> "This is a constant result!"
-        GET / "taskNoStatus2" |>> Task("This task will be evaluated each time!")
+        GET / "taskNoStatus2" |>> Task(getCount())
 
         /* We can use a standard http4s.Response, but we don't get any metadata
            with it. Useful for things like Websocket support. */
         GET / "websockets" |>> { () =>
-          val exchange: scalaz.stream.Exchange[WebSocketFrame,WebSocketFrame] = ???
+          val exchange: stream.Exchange[WebSocketFrame,WebSocketFrame] = ???
           WS(exchange)
         }
       }
@@ -119,5 +130,11 @@ Rho stores as much metadata as it can, including status codes and the response t
 For requests that contain a body rho can extract and decode it using the `^` operator with http4s `EntityDecoder[A]`'s:
 ```scala
 /// src_inlined Decoders core/src/test/scala/ApiExamples.scala
+      new RhoService {
+        // Using decoders you can parse the body as well
+        POST / "postSomething" ^ UrlForm.entityDecoder |>> { m: UrlForm =>
+          Ok(s"You posted these things: $m")
+        }
+      }
 /// end_src_inlined
 ```
