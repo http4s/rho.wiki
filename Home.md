@@ -2,6 +2,9 @@
 
 ```scala
 /// src_inlined SimplePath core/src/test/scala/org/http4s/rhotest/ApiExamples.scala
+      new RhoService {
+        GET / "hello" |>> { () => Ok("Hello, world!") }
+      }
 /// end_src_inlined
 ```
  
@@ -13,4 +16,3 @@
 ### How does rho compare other Scala http frameworks?
 * Rho is similar in intention to the [red-eyes](https://github.com/redeyes/redeyes) project: maintaining metadata.
 * Rho route definition feels similar to [Finch](https://github.com/finagle/finch) and [Scalatra](https://github.com/scalatra/scalatra).
-
