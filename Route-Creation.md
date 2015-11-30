@@ -18,10 +18,10 @@ or they can capture data from a path segment:
 ```scala
 /// src_inlined PathCapture core/src/test/scala/org/http4s/rhotest/ApiExamples.scala
       new RhoService {
-        // A Path can be made all at once
-        POST / "hello" / pathVar[Int] +? param[Int]("fav") |>> { (i1: Int, i2: Int) =>
-          Ok(s"Sum of the number is ${i1 + i2}")
-        }
+        // Use combinators to parse and capture path parameters
+        GET / "helloworldnumber" / pathVar[Int] / "foo" |>> { i: Int => Ok("Received $i") }
+        // the symbol 'world just says 'capture a String' with variable name "world"
+        GET / "helloworldstring" / 'world / "foo" |>> { i: String => Ok("Received $i") }
       }
 /// end_src_inlined
 ```
