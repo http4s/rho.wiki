@@ -2,6 +2,9 @@
 
 ```scala
 /// src_inlined SimplePath core/src/test/scala/ApiExamples.scala
+new RhoService {
+  GET / "hello" |>> { () => Ok("Hello, world!") }
+}
 /// end_src_inlined
 ```
  
