@@ -1,10 +1,7 @@
 ## Rho: A DSL for building HTTP services with http4s
 
 ```scala
-/// src_inlined SimplePath core/src/test/scala/org/http4s/rhotest/ApiExamples.scala
-      new RhoService {
-        GET / "hello" |>> { () => Ok("Hello, world!") }
-      }
+/// src_inlined SimplePath core/src/test/scala/ApiExamples.scala
 /// end_src_inlined
 ```
  
