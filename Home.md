@@ -21,6 +21,9 @@ new RhoService {
 The rho wiki is setup to _automatically_ inline code snippets from the repository! See all those code blocks of the form:
 ```scala
 /// src_inlined SimplePath core/src/test/scala/ApiExamples.scala
+new RhoService {
+  GET / "hello" |>> { () => Ok("Hello, world!") }
+}
 /// end_src_inlined
 ```
 Those are _automatically_ inlined from the github source repo based on the tags 
