@@ -9,3 +9,5 @@
 |  0.13.0      | -      | 2.11.7          | 0.14.x  | 7.1.x  | 0.8.4         |
 |  0.12.0a     | -      | 2.11.7          | 0.14.xa | 7.2.x  | 0.8.4a        |
 |  0.12.0      | -      | 2.11.7          | 0.14.x  | 7.1.x  | 0.8.4         |
+
+Scala version 2.11.8 has a regression that effects Rho compilation, use a newer version of the Scala compiler.
