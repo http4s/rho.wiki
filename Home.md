@@ -1,7 +1,7 @@
 ## Rho: A DSL for building HTTP services with http4s
 
 ```scala
-new RhoService {
+new RhoRoutes[IO] {
   GET / "hello" |>> { () => Ok("Hello, world!") }
 }
 ```
