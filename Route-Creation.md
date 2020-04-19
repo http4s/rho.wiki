@@ -1,4 +1,4 @@
-## The RhoService
+## The RhoRoutes
 
 The `RhoRoutes[F[_]]` is the primary method for creating routes. Route creation is performed in the constructor using combinators defined in the rho package object.
 ```scala
