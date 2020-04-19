@@ -1,5 +1,7 @@
 ## The RhoRoutes
 
+(See [Rho Examples Project](https://github.com/http4s/rho/tree/master/examples/src/main/scala/com/http4s/rho/swagger/demo) for the most up to date examples)
+
 The `RhoRoutes[F[_]]` is the primary method for creating routes. Route creation is performed in the constructor using combinators defined in the rho package object.
 ```scala
 /// src_inlined SimplePath core/src/test/scala/ApiExamples.scala
